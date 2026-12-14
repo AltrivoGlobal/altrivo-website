@@ -205,7 +205,8 @@ footer a:hover{color:#fff}
 .profv[open]{display:flex}
 .profv .pvh{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--edge);background:var(--bg)}
 .profv .pvh h3{margin:0;font-size:17px;flex:1;min-width:0}
-.profv .pvdl{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:10px;background:var(--deep);color:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+.profv .pvend{display:flex;justify-content:center;padding:18px 0 26px}.pvend .pvdl{min-height:48px;padding:0 26px;font-size:15px}
+.pvdl{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:10px;background:var(--deep);color:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
 .profv .pvdl:hover{background:var(--blue)}
 .profv .pvdl svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .profv .pvx{width:40px;height:40px;border:0;border-radius:10px;background:#eef1f8;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
@@ -836,7 +837,7 @@ const PRODS=[{"cat": "game", "c": ["#1f3fe0", "#0f1c5c"], "n": ["Orbit Runner", 
 (function(){const d=document.getElementById('profView'),pg=document.getElementById('profPages'),dl=document.getElementById('profDl');
   const F={en:'files/ALTRIVO-Company-Profile.pdf',ms:'files/ALTRIVO-Profil-Syarikat-BM.pdf',zh:'files/ALTRIVO-Company-Profile-ZH.pdf'};
   document.querySelectorAll('[data-prof]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();let k=a.dataset.prof;if(k==='auto'){const l=document.documentElement.dataset.lang;k=(l==='zh'||l==='ms')?l:'en';}
-    pg.innerHTML=[1,2,3,4].map(i=>`<img src="files/preview/profile-${k}-${i}.jpg" alt="ALTRIVO GLOBAL company profile page ${i}" loading="${i<3?'eager':'lazy'}">`).join('');
+    pg.innerHTML=[1,2,3,4].map(i=>`<img src="files/preview/profile-${k}-${i}.jpg" alt="ALTRIVO GLOBAL company profile page ${i}" loading="${i<3?'eager':'lazy'}">`).join('')+`<div class="pvend"><a class="pvdl" href="${F[k]}" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>${k==='zh'?'下载 PDF':k==='ms'?'Muat turun PDF':'Download PDF'}</a></div>`;
     dl.href=F[k];pg.scrollTop=0;d.showModal();}));
   d.querySelector('.pvx').addEventListener('click',()=>d.close());
   d.addEventListener('click',e=>{if(e.target===d)d.close();});
