@@ -662,11 +662,9 @@ body.in-admin>header,body.in-admin>main,body.in-admin>footer,body.in-admin .wafa
     </dl>
     <div class="pdfbox">
       <h3><span lang="en">Company profile</span><span lang="zh">公司简介</span><span lang="ms">Profil syarikat</span></h3>
-      <p><span lang="en">Download our 4-page company profile (PDF).</span><span lang="zh">下载 4 页公司简介（PDF）。</span><span lang="ms">Muat turun profil syarikat 4 halaman kami (PDF).</span></p>
+      <p><span lang="en">Read our 4-page company profile online, then download the PDF if you need it.</span><span lang="zh">先在线浏览 4 页公司简介，需要时再下载 PDF。</span><span lang="ms">Baca profil syarikat 4 halaman kami dalam talian, kemudian muat turun PDF jika perlu.</span></p>
       <div class="pdfbtns">
-        <a class="pdfbtn" href="files/ALTRIVO-Company-Profile.pdf" data-prof="en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>English</span></a>
-        <a class="pdfbtn" href="files/ALTRIVO-Profil-Syarikat-BM.pdf" data-prof="ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Bahasa Melayu</span></a>
-        <a class="pdfbtn" href="files/ALTRIVO-Company-Profile-ZH.pdf" data-prof="zh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>中文</span></a>
+        <a class="pdfbtn" href="files/ALTRIVO-Company-Profile.pdf" data-prof="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span lang="en">View company profile</span><span lang="zh">查看公司简介</span><span lang="ms">Lihat profil syarikat</span></a>
       </div>
     </div>
     </div>
@@ -724,7 +722,7 @@ body.in-admin>header,body.in-admin>main,body.in-admin>footer,body.in-admin .wafa
           <li>ALTRIVO GLOBAL</li>
           <li><span lang="en">SSM registration no.: 202603328390 (003916953-X)</span><span lang="zh">SSM 注册号：202603328390 (003916953-X)</span><span lang="ms">No. pendaftaran SSM: 202603328390 (003916953-X)</span></li>
           <li><span lang="en">Sole proprietorship</span><span lang="zh">独资企业</span><span lang="ms">Milikan tunggal</span></li>
-          <li><a href="files/ALTRIVO-Company-Profile.pdf" data-prof="en"><span lang="en">Company profile (PDF)</span><span lang="zh">公司简介（PDF）</span><span lang="ms">Profil syarikat (PDF)</span></a></li>
+          <li><a href="files/ALTRIVO-Company-Profile.pdf" data-prof="auto"><span lang="en">Company profile (PDF)</span><span lang="zh">公司简介（PDF）</span><span lang="ms">Profil syarikat (PDF)</span></a></li>
         </ul>
       </div>
       <div>
@@ -837,7 +835,7 @@ const PRODS=[{"cat": "game", "c": ["#1f3fe0", "#0f1c5c"], "n": ["Orbit Runner", 
   n.addEventListener('click',e=>{if(e.target.closest('a')){n.classList.remove('open');m.setAttribute('aria-expanded',false)}});})();
 (function(){const d=document.getElementById('profView'),pg=document.getElementById('profPages'),dl=document.getElementById('profDl');
   const F={en:'files/ALTRIVO-Company-Profile.pdf',ms:'files/ALTRIVO-Profil-Syarikat-BM.pdf',zh:'files/ALTRIVO-Company-Profile-ZH.pdf'};
-  document.querySelectorAll('[data-prof]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const k=a.dataset.prof;
+  document.querySelectorAll('[data-prof]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();let k=a.dataset.prof;if(k==='auto'){const l=document.documentElement.dataset.lang;k=(l==='zh'||l==='ms')?l:'en';}
     pg.innerHTML=[1,2,3,4].map(i=>`<img src="files/preview/profile-${k}-${i}.jpg" alt="ALTRIVO GLOBAL company profile page ${i}" loading="${i<3?'eager':'lazy'}">`).join('');
     dl.href=F[k];pg.scrollTop=0;d.showModal();}));
   d.querySelector('.pvx').addEventListener('click',()=>d.close());
